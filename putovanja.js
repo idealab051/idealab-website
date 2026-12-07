@@ -84,15 +84,15 @@
  }
  const featured=$('#featured-grid');
  const destinations=$('#destinations-grid');
- let archiveView=false;
+ let tripView="all";
  function applyFilters(){
    if(!destinations)return;
    const val=$('.filter-btn.active')?.dataset.filter||'all';let count=0;
-   destinations.querySelectorAll('.destination-item').forEach(n=>{const show=(n.dataset.archive==='yes')===archiveView&&(val==='all'||n.dataset.category===val);n.hidden=!show;n.style.display=show?'':'none';if(show)count++;});
+   destinations.querySelectorAll('.destination-item').forEach(n=>{const show=(tripView==='all'||(n.dataset.archive==='yes')===(tripView==='archive'))&&(val==='all'||n.dataset.category===val);n.hidden=!show;n.style.display=show?'':'none';if(show)count++;});
    const empty=$('#idealab-trip-empty');if(empty)empty.hidden=count>0||destinations.getAttribute('aria-busy')==='true'||!destinations.querySelector('.destination-item');
-   const note=$('#idealab-archive-note');if(note)note.hidden=!archiveView;
+   const note=$('#idealab-archive-note');if(note)note.hidden=tripView!=='archive';
  }
- document.querySelectorAll('[data-trip-view]').forEach(b=>b.addEventListener('click',()=>{archiveView=b.dataset.tripView==='archive';document.querySelectorAll('[data-trip-view]').forEach(c=>c.setAttribute('aria-pressed',String(c===b)));applyFilters();}));
+ document.querySelectorAll('[data-trip-view]').forEach(b=>b.addEventListener('click',()=>{tripView=b.dataset.tripView;document.querySelectorAll('[data-trip-view]').forEach(c=>c.setAttribute('aria-pressed',String(c===b)));applyFilters();}));
  document.querySelectorAll('.filter-btn').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filter-btn').forEach(c=>c.classList.toggle('active',c===b));applyFilters();}));
  applyFilters();
 
@@ -106,7 +106,7 @@
      if(!ft || !dt)throw Error('Nedostaje predložak');
      const selected=trips.filter(x=>x.izdvojeno===true&&!archived(x)).slice(0,3);
      if(selected.length) featured.replaceChildren(...selected.map(x=>card(x,true,ft))); else status(featured,'Trenutno nema izdvojenih putovanja.');
-     if(trips.length) destinations.replaceChildren(...trips.map(x=>card(x,false,dt))); else status(destinations,'Trenutno nema objavljenih putovanja. Javite nam se za ponudu.');
+     if(trips.length) destinations.replaceChildren(...[...trips.filter(x=>!archived(x)),...trips.filter(archived)].map(x=>card(x,false,dt))); else status(destinations,'Trenutno nema objavljenih putovanja. Javite nam se za ponudu.');
      featured.setAttribute('aria-busy','false');destinations.setAttribute('aria-busy','false');
      applyFilters();
    }).catch(e=>{console.error('Idealab putovanja:',e); const msg='Aktualna putovanja trenutno nisu dostupna. Osvježite stranicu ili nam se javite na info@idealab.hr.';if(!featured.querySelector('.offer-card'))status(featured,msg);if(!destinations.querySelector('.destination-item'))status(destinations,msg);});

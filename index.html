@@ -240,7 +240,8 @@ form[data-idealab-form] button:disabled{opacity:.65;cursor:wait}
             
             <!-- Destination Filters -->
             <div class="idealab-archive-switch" role="group" aria-label="Status putovanja">
-                <button type="button" data-trip-view="active" aria-pressed="true">Aktualna putovanja</button>
+                <button type="button" data-trip-view="all" aria-pressed="true">Sva putovanja</button>
+                <button type="button" data-trip-view="active" aria-pressed="false">Aktualna putovanja</button>
                 <button type="button" data-trip-view="archive" aria-pressed="false">Realizirana putovanja</button>
             </div>
             <p id="idealab-archive-note" class="text-center text-gray-600 mb-4" hidden>Pronađite inspiraciju među našim realiziranim putovanjima i iskažite interes za sljedeći termin.</p>
@@ -256,7 +257,7 @@ form[data-idealab-form] button:disabled{opacity:.65;cursor:wait}
             
             <!-- Destination Grid -->
             <p id="idealab-trip-empty" class="text-center text-gray-600 mb-4" hidden>Nema putovanja u ovoj kategoriji.</p>
-            <div id="destinations-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6" aria-busy="true"><p class="text-gray-600 col-span-full" role="status">Učitavamo aktualna putovanja…</p></div>
+            <div id="destinations-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6" aria-busy="true"><p class="text-gray-600 col-span-full" role="status">Učitavamo putovanja…</p></div>
             <template id="destination-card-template"><div class="destination-item bg-white rounded-lg overflow-hidden shadow-md" data-category="">
 <img alt="" class="w-full h-48 object-cover"/>
 <div class="p-4">

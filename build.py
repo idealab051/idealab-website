@@ -254,7 +254,7 @@ def instagram_section():
     return '<section id="instagram" class="py-16 bg-white"><div class="container mx-auto px-4"><div class="text-center mb-9"><p class="text-sm font-semibold tracking-wider text-blue-600 mb-3"><i class="fab fa-instagram mr-2" aria-hidden="true"></i>IDEALAB NA INSTAGRAMU</p><h2 class="text-3xl md:text-4xl font-bold text-blue-800 mb-4">Putovanja kroz naš objektiv</h2><p class="text-gray-600 max-w-2xl mx-auto">Stvarni trenuci, nova otkrića i priče s naših putovanja.</p></div>'+grid+'<div class="text-center"><a class="inline-flex items-center justify-center gap-2 border border-blue-700 text-blue-700 px-6 py-3 rounded-lg font-medium hover:bg-blue-50 transition" href="https://www.instagram.com/idealab.travel.tours/" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram" aria-hidden="true"></i> Pratite nas na Instagramu</a></div></div></section>\n'
 
 index=(ROOT/'index.html').read_text(encoding='utf-8')
-for ident,html in [('featured-grid',''.join(card(t,True) for t in trips if t.get('izdvojeno') is True)),('destinations-grid',''.join(card(t) for t in trips)),('blog-grid',''.join(blog_card(p) for p in posts[:6]))]:
+for ident,html in [('featured-grid',''.join(card(t,True) for t in trips if t.get('izdvojeno') is True)),('destinations-grid',''.join(card(t) for t in sorted(trips,key=archived))),('blog-grid',''.join(blog_card(p) for p in posts[:6]))]:
     if ident=='featured-grid':html=''.join(card(t,True) for t in [x for x in trips if x.get('izdvojeno') is True and not archived(x)][:3])
     if not html:html='<p class="text-gray-600 col-span-full">Trenutno nema objavljenog sadržaja.</p>'
     pattern=r'(<div\s+id="'+ident+r'"[^>]*>).*?(</div>\s*<template)'
@@ -266,7 +266,7 @@ if len(posts)>6:index=index.replace('</template>\n            <div id="blog-more
 # Prefill an existing contact form, never submit automatically.
 index=index.replace('</body>','''<script>(()=>{const t=new URLSearchParams(location.search).get('putovanje');if(!t)return;const m=document.getElementById('message'),s=document.getElementById('subject');if(s)s.value='upit';if(m&&!m.value.trim())m.value=(({ 'buduci-termin':'Zanima me sljedeći termin putovanja: ', 'lista-cekanja':'Želim na listu čekanja za putovanje: ', 'interes':'Zanima me putovanje u pripremi: ', 'ponuda':'Molim ponudu za putovanje: '})[new URLSearchParams(location.search).get('interes')]||'Zanima me putovanje: ')+t.slice(0,250)+'\\n';})();</script>\n</body>''')
 # Change cache key without changing source page or other script references.
-index=re.sub(r'putovanja\.js\?v=[^"\']+','putovanja.js?v=status1',index)
+index=re.sub(r'putovanja\.js\?v=[^"\']+','putovanja.js?v=status2',index)
 # Insert immediately before the existing newsletter; source remains untouched.
 if 'id="instagram"' not in index:
     marker='<!-- Newsletter:'

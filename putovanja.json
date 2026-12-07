@@ -42,7 +42,7 @@
     "ukljuceno": "<p>·&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; povratnu zrakoplovnu kartu sa svim zrakoplovnim pristojbama, 1 (jedan) komad putnog kofera maksimalnih dimenzija 55x40x20 cm do 10 kg i 1 komad ručne prtljage</p><p>·&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; transfer na Malti (zrakoplovna luka – hotel – zrakoplovna luka)</p><p>·&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; smještaj u hotelu 3* na bazi noćenja s doručkom u dvokrevetnoj sobi</p><p>·&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; program razgleda Malte (Valletta, Sliema, Mdina, Gozo, Comino, St. Julians)</p><p>·&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; pratitelj putovanja i organizacija putovanja</p>",
     "nije_ukljuceno": "<p>·&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; prijevoz do zrakoplovne luke polaska i natrag</p><p>·&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; putno zdravstveno osiguranje i osiguranje od otkaza putovanja (opcija)</p><p>·&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; doplata za smještaj u jednokrevetnoj sobi (220 Eur)</p><p>·&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; lokalni gradski i prigradski prijevoz (plaća se na licu mjesta)</p><p>·&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ulaznice za kulturološke znamenitosti, izlet brodom na Gozo i Comino, vinska proba i večera</p><p>·&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ostali obroci, osobni troškovi</p>",
     "kategorija": "europa",
-    "status": "realizirano",
+    "status": "bez-oznake",
     "izdvojeno": false,
     "vidljivo": true
   },
@@ -180,6 +180,7 @@
     "ukljuceno": "<p>·&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; povratnu zrakoplovnu kartu sa svim zrakoplovnim pristojbama i prtljagu (putni kofer) po putniku + ručnu prtljagu</p><p>·&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; transfer u Parizu (zrakoplovna luka – hotel – zrakoplovna luka)</p><p>·&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; smještaj u hotelu 3* na bazi noćenja s doručkom</p><p>·&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; program razgleda Pariza</p><p>·&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; pratitelj putovanja i organizacija putovanja</p>",
     "nije_ukljuceno": "<p>·&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; organizirani grupni ili individualni prijevoz do zrakoplovne luke polaska i natrag</p><p>·&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; putno zdravstveno osiguranje i osiguranje od otkaza putovanja (opcija)</p><p>·&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; doplata za smještaj u jednokrevetnoj sobi (po upitu)</p><p>·&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; boravišna pristojba (plaća se po putniku i danu u hotelu)</p><p>·&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; javni gradski prijevoz u Parizu</p><p>·&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; fakultativno: vožnja Senom 15-20€</p><p>·&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; informativne cijene: Eiffelov toranj 25€, Moulin Rouge/ cabaret show 100-120€, večera na Montmartu 35-50€ po osobi, Sisnesland Paris ili Val d'Europe 90-120€, posjet Versaillesu 50-70€ (cijene 2026. godine; podložne promjenama)</p>",
     "kategorija": "citybreak",
+    "status": "realizirano",
     "izdvojeno": false,
     "vidljivo": true
   }

@@ -98,6 +98,7 @@ form[data-idealab-form] button:disabled{opacity:.65;cursor:wait}
 <meta name="twitter:image" content="https://idealab.hr/seo-podijeli.jpg">
 <meta name="twitter:image:alt" content="Madrid – panorama grada i ulica Gran Vía">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TravelAgency","@id":"https://idealab.hr/#agencija","name":"ideaLAB travel&tours","legalName":"IDEALAB d.o.o.","url":"https://idealab.hr/","description":"Idealab, turistička agencija iz Rijeke: autorska grupna putovanja, putovanja po mjeri, obrazovna putovanja, školovanje u inozemstvu i tečajevi stranih jezika.","email":"info@idealab.hr","telephone":"+385915061623","areaServed":{"@type":"Country","name":"Hrvatska"}},{"@type":"WebSite","@id":"https://idealab.hr/#website","name":"ideaLAB travel&tours","alternateName":"Idealab Travel & Tours","url":"https://idealab.hr/","inLanguage":"hr-HR","publisher":{"@id":"https://idealab.hr/#agencija"}}]}</script>
+<link rel="stylesheet" href="/idealab-status.css?v=1">
 </head>
 <body class="bg-gray-50">
     <!-- Header/Navigation -->
@@ -238,6 +239,11 @@ form[data-idealab-form] button:disabled{opacity:.65;cursor:wait}
             </div>
             
             <!-- Destination Filters -->
+            <div class="idealab-archive-switch" role="group" aria-label="Status putovanja">
+                <button type="button" data-trip-view="active" aria-pressed="true">Aktualna putovanja</button>
+                <button type="button" data-trip-view="archive" aria-pressed="false">Realizirana putovanja</button>
+            </div>
+            <p id="idealab-archive-note" class="text-center text-gray-600 mb-4" hidden>Pronađite inspiraciju među našim realiziranim putovanjima i iskažite interes za sljedeći termin.</p>
             <div class="destination-filter flex flex-wrap justify-center gap-2 mb-8">
                 <button class="filter-btn px-4 py-2 rounded-full border border-blue-800 text-blue-800 hover:bg-blue-50 transition active" data-filter="all">Sve</button>
                 <button class="filter-btn px-4 py-2 rounded-full border border-blue-800 text-blue-800 hover:bg-blue-50 transition" data-filter="europa">Europska putovanja</button>
@@ -249,6 +255,7 @@ form[data-idealab-form] button:disabled{opacity:.65;cursor:wait}
             </div>
             
             <!-- Destination Grid -->
+            <p id="idealab-trip-empty" class="text-center text-gray-600 mb-4" hidden>Nema putovanja u ovoj kategoriji.</p>
             <div id="destinations-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6" aria-busy="true"><p class="text-gray-600 col-span-full" role="status">Učitavamo aktualna putovanja…</p></div>
             <template id="destination-card-template"><div class="destination-item bg-white rounded-lg overflow-hidden shadow-md" data-category="">
 <img alt="" class="w-full h-48 object-cover"/>
@@ -506,30 +513,6 @@ form[data-idealab-form] button:disabled{opacity:.65;cursor:wait}
         
         mobileMenuButton.addEventListener('click', () => {
             mobileMenu.classList.toggle('hidden');
-        });
-        
-        // Destination filtering
-        const filterButtons = document.querySelectorAll('.filter-btn');
-        const destinationItems = document.querySelectorAll('.destination-item');
-        
-        filterButtons.forEach(button => {
-            button.addEventListener('click', () => {
-                // Remove active class from all buttons
-                filterButtons.forEach(btn => btn.classList.remove('active'));
-                
-                // Add active class to clicked button
-                button.classList.add('active');
-                
-                const filterValue = button.getAttribute('data-filter');
-                
-                document.querySelectorAll('.destination-item').forEach(item => {
-                    if (filterValue === 'all' || item.getAttribute('data-category') === filterValue) {
-                        item.style.display = 'block';
-                    } else {
-                        item.style.display = 'none';
-                    }
-                });
-            });
         });
         
         // Smooth scrolling for anchor links

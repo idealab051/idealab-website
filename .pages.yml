@@ -109,6 +109,36 @@ content:
         label: Tematske ture
       - name: daleka
         label: Daleka putovanja
+  - name: status
+    label: Status putovanja (neobvezno)
+    type: select
+    description: Realizirano automatski premješta putovanje u arhivu i skriva aktualnu cijenu. Prazno ili Bez oznake zadržava postojeći izgled.
+    options:
+      values:
+      - name: bez-oznake
+        label: Bez oznake
+      - name: aktualno
+        label: Prijave otvorene
+      - name: garantirano
+        label: Garantirani polazak
+      - name: posljednja-mjesta
+        label: Posljednja mjesta
+      - name: popunjeno
+        label: Popunjeno
+      - name: realizirano
+        label: Realizirano
+      - name: u-pripremi
+        label: U pripremi
+      - name: na-upit
+        label: Na upit
+  - name: seo_naslov
+    label: SEO naslov (neobvezno)
+    type: string
+    description: Naslov za Google. Ako je prazno, koristi se naziv putovanja.
+  - name: seo_opis
+    label: SEO opis (neobvezno)
+    type: text
+    description: Kratki opis za Google. Ako je prazno, koristi se kratki opis putovanja.
   - name: izdvojeno
     label: Izdvojeno na naslovnici (označi najviše 3)
     type: boolean

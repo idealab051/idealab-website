@@ -6,6 +6,17 @@
  const text = x => typeof x === 'string' ? x.trim() : '';
  const catLabel = {europa:'Europa',hrvatska:'Hrvatska',advent:'Advent',citybreak:'City break',tematske:'Tematske ture',daleka:'Daleka putovanja'};
  const cats = Object.keys(catLabel);
+ const labels={aktualno:'Prijave otvorene',garantirano:'Garantirani polazak','posljednja-mjesta':'Posljednja mjesta',popunjeno:'Popunjeno',realizirano:'Realizirano','u-pripremi':'U pripremi','na-upit':'Na upit'};
+ function archived(t){return t.status==='realizirano';}
+ function addStatus(n,t,featured){
+   const label=labels[t.status];if(!label)return;
+   const img=$('img',n);if(!img)return;
+   let wrap=img.parentElement;
+   if(!wrap.classList.contains('relative')){wrap=document.createElement('div');wrap.className='relative';img.before(wrap);wrap.append(img);}
+   if(featured){const cat=$('.absolute',wrap);if(cat){cat.classList.remove('right-4');cat.classList.add('left-4');}}
+   const badge=document.createElement('span');badge.className='idealab-trip-status';badge.textContent=label;wrap.append(badge);
+ }
+
  const imgFallback = 'images/educational_travel_world.jpg';
  function media(raw,allowPdf=false){
    const v=text(raw);if(!v)return '';
@@ -64,13 +75,27 @@
    const body=$('p.text-gray-600',n);
    if(body)body.textContent=text(t.opis);
    addDate(n,t,featured);
+   addStatus(n,t,featured);
+   n.dataset.archive=archived(t)?'yes':'no';
    const price=featured?$('span.text-2xl',n):$('span.text-blue-600.font-bold',n);
-   if(price)price.textContent=text(t.cijena)||'Cijena na upit';
+   if(price)price.textContent=archived(t)?'':(text(t.cijena)||'Cijena na upit');
    prepareLink(n,t,featured);
    return n;
  }
  const featured=$('#featured-grid');
  const destinations=$('#destinations-grid');
+ let tripView="all";
+ function applyFilters(){
+   if(!destinations)return;
+   const val=$('.filter-btn.active')?.dataset.filter||'all';let count=0;
+   destinations.querySelectorAll('.destination-item').forEach(n=>{const show=(tripView==='all'||(n.dataset.archive==='yes')===(tripView==='archive'))&&(val==='all'||n.dataset.category===val);n.hidden=!show;n.style.display=show?'':'none';if(show)count++;});
+   const empty=$('#idealab-trip-empty');if(empty)empty.hidden=count>0||destinations.getAttribute('aria-busy')==='true'||!destinations.querySelector('.destination-item');
+   const note=$('#idealab-archive-note');if(note)note.hidden=tripView!=='archive';
+ }
+ document.querySelectorAll('[data-trip-view]').forEach(b=>b.addEventListener('click',()=>{tripView=b.dataset.tripView;document.querySelectorAll('[data-trip-view]').forEach(c=>c.setAttribute('aria-pressed',String(c===b)));applyFilters();}));
+ document.querySelectorAll('.filter-btn').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filter-btn').forEach(c=>c.classList.toggle('active',c===b));applyFilters();}));
+ applyFilters();
+
  const status=(grid,msg)=>{const p=document.createElement('p');p.className='text-gray-600 col-span-full';p.setAttribute('role','status');p.textContent=msg;grid.replaceChildren(p);grid.setAttribute('aria-busy','false');};
  const templateFor=id=>document.getElementById(id)?.content.firstElementChild;
  if(featured && destinations){
@@ -79,13 +104,11 @@
      if(!Array.isArray(all))throw Error('Popis putovanja nije valjan');
      const trips=all.filter(x=>x && x.vidljivo===true && text(x.naslov));
      if(!ft || !dt)throw Error('Nedostaje predložak');
-     const selected=trips.filter(x=>x.izdvojeno===true).slice(0,3);
+     const selected=trips.filter(x=>x.izdvojeno===true&&!archived(x)).slice(0,3);
      if(selected.length) featured.replaceChildren(...selected.map(x=>card(x,true,ft))); else status(featured,'Trenutno nema izdvojenih putovanja.');
-     if(trips.length) destinations.replaceChildren(...trips.map(x=>card(x,false,dt))); else status(destinations,'Trenutno nema objavljenih putovanja. Javite nam se za ponudu.');
+     if(trips.length) destinations.replaceChildren(...[...trips.filter(x=>!archived(x)),...trips.filter(archived)].map(x=>card(x,false,dt))); else status(destinations,'Trenutno nema objavljenih putovanja. Javite nam se za ponudu.');
      featured.setAttribute('aria-busy','false');destinations.setAttribute('aria-busy','false');
-     const active=$('.filter-btn.active');
-     const val=active?.dataset.filter||'all';
-     destinations.querySelectorAll('.destination-item').forEach(x=>{x.style.display=val==='all'||x.dataset.category===val?'block':'none';});
+     applyFilters();
    }).catch(e=>{console.error('Idealab putovanja:',e); const msg='Aktualna putovanja trenutno nisu dostupna. Osvježite stranicu ili nam se javite na info@idealab.hr.';if(!featured.querySelector('.offer-card'))status(featured,msg);if(!destinations.querySelector('.destination-item'))status(destinations,msg);});
  }
  const blogGrid=$('#blog-grid');
